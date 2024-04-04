@@ -3,7 +3,7 @@
   "id": "stenographer",
   "version": "${version}",
 
-  "name": "Stenographer",
+  "name": "${display.name}",
   "description": "Localize your game right after launched!",
   "authors": [
     "Kessoku Tea Time"
