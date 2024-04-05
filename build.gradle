@@ -48,7 +48,7 @@ java {
 tasks {
 	processResources {
 		filesMatching("META-INF/mods.toml") {
-			expand "version": project.version
+			expand "version": libs.versions.mod.get()
 		}
 	}
 
