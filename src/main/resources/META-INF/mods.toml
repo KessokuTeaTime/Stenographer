@@ -1,5 +1,5 @@
 modLoader = "javafml"
-loaderVersion = "[43,)"
+loaderVersion = "[1,)"
 license = "GPL-3.0"
 
 [[mods]]
@@ -13,16 +13,19 @@ Localize your game right after launched!
 '''
 logoFile = "icon.png"
 
+[[mixins]]
+config = "stenographer.mixins.json"
+
 [[dependencies.stenographer]]
-modId = "forge"
-mandatory = true
-versionRange = "[43,)"
+modId = "neoforge"
+type = "required"
+versionRange = "[20.2,)"
 ordering = "NONE"
 side = "BOTH"
 
 [[dependencies.stenographer]]
 modId = "minecraft"
-mandatory = true
-versionRange = "[1.20,)"
+type = "required"
+versionRange = "[1.20.2,1.20.4]"
 ordering = "NONE"
 side = "BOTH"

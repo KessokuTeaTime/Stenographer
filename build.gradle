@@ -20,22 +20,15 @@ display.name = libs.versions.display.name.get()
 display.loader = libs.versions.display.loader.get()
 display.version = libs.versions.display.version.get()
 
-loom {
-	forge {
-		mixinConfigs = [
-				"stenographer.mixins.json"
-		]
-	}
-}
-
 repositories {
 	mavenCentral()
+	maven { url = "https://maven.neoforged.net/releases/" }
 }
 
 dependencies {
 	minecraft(libs.minecraft)
 	mappings(libs.yarn) { artifact { classifier = "v2" } }
-	forge(libs.forge)
+	neoForge(libs.neoforge)
 }
 
 java {
@@ -48,7 +41,7 @@ java {
 tasks {
 	processResources {
 		filesMatching("META-INF/mods.toml") {
-			expand "version": project.version
+			expand "version": libs.versions.mod.get()
 		}
 	}
 
@@ -79,8 +72,8 @@ publisher {
 
 	setVersionType("release")
 	setVersion(project.version.toString())
-	setGameVersions("1.20", "1.20.1", "1.20.2", "1.20.3", "1.20.4")
-	setLoaders("forge")
+	setGameVersions("1.20.2", "1.20.3", "1.20.4")
+	setLoaders("neoforge")
 
 	setDisplayName("${display.name} ${libs.versions.mod.get()} for ${display.loader} ${display.version}")
 
