@@ -1,0 +1,28 @@
+modLoader = "javafml"
+loaderVersion = "[43,)"
+license = "GPL-3.0"
+
+[[mods]]
+modId = "stenographer"
+version = "${version}"
+displayName = "Stenographer"
+displayURL = "https://github.com/KessokuTeaTime/Stenographer"
+authors = "Kessoku Tea Time"
+description = '''
+Localize your game right after launched!
+'''
+logoFile = "icon.png"
+
+[[dependencies.stenographer]]
+modId = "forge"
+mandatory = true
+versionRange = "[43,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.stenographer]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.20,)"
+ordering = "NONE"
+side = "BOTH"
