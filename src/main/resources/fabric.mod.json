@@ -6,7 +6,8 @@
   "name": "${display.name}",
   "description": "Localize your game right after launched!",
   "authors": [
-    "Kessoku Tea Time"
+    "Kessoku Tea Time",
+    "KrLite"
   ],
   "contact": {
     "homepage": "https://modrinth.com/mod/stenographer",
