@@ -2,9 +2,8 @@
   "schemaVersion": 1,
   "id": "stenographer",
   "version": "${version}",
-
-  "name": "${display.name}",
-  "description": "Localize your game right after launched!",
+  "name": "${displayName}",
+  "description": "Selects Minecraft's language from the system locale.",
   "authors": [
     "Kessoku Tea Time",
     "KrLite"
@@ -14,25 +13,15 @@
     "sources": "https://github.com/KessokuTeaTime/Stenographer",
     "issues": "https://github.com/KessokuTeaTime/Stenographer/issues"
   },
-
-  "license": "GPL-3.0",
+  "license": "GPL-3.0-only",
   "icon": "assets/stenographer/icon.png",
-
   "environment": "client",
-  "entrypoints": {
-    "main": [
-      "band.kessokuteatime.stenographer.Stenographer"
-    ]
-  },
   "mixins": [
     "stenographer.mixins.json"
   ],
-
   "depends": {
-    "fabricloader": "*",
-    "fabric-api": "*",
-    "minecraft": "1.20.x"
-  },
-  "suggests": {
+    "fabricloader": ">=${fabricLoaderVersion}",
+    "minecraft": "${fabricMinecraftVersionRange}",
+    "java": ">=${javaVersion}"
   }
 }
