@@ -1,5 +1,12 @@
-### Changes
+# Changelog
 
-- Unified publishing using **modpublisher.**
-- Jar name migrate: `{id}-{mcversion}-{modversion}` -> `{id}-{modversion}-{loader}{mcversion}`.
-- Tag name migrate: `{id}-{modversion}-mc{mcversion}` -> `{id}-{modversion}-{loader}{mcversion}`.
+## 3.1.1
+
+- Updated to Minecraft 26.2 and Java 25
+- Added Fabric and NeoForge support through a shared Architectury codebase
+- Replaced reflective locale repair with deterministic normalization
+
+## 3.1.0
+
+- Unified publishing with ModPublisher
+- Adopted semantic artifact and tag names

@@ -2,31 +2,31 @@
 
 # Stenographer
 
-### Stenographer automatically changes Minecraft language into your locale[^locale] *as you launch.*
+Stenographer selects Minecraft's language from your system locale when the game is still using its default English setting.
 
-### Why?
+## Why?
 
 For many players, it is just a waste of time to change the game language to their locales every time they launch Minecraft, as modifying the game options file is quite a hassle.
 
-Stenographer is very lightweight that it only has one mixin class, but providing a smooth and convenient first-sight game experience.
+Stenographer is a lightweight, client-side mod with a single behavior mixin.
 
-### How?
+## How?
 
-Stenographer modifies the game language **only when it is English, and is not the same as your locale.** It does this everytime you launch Minecraft.
+Stenographer changes the language only when Minecraft is set to `en_us` and the normalized system locale differs. Existing language choices are never overwritten.
 
-If the language doesn't exist, it will just be English. If you want to disable the function, just uninstall Stenographer.
+Some launchers report English with a non-English country. For the country codes supported by Java's predefined locales, Stenographer repairs that mismatch deterministically.
 
-### Enjoy at your locale!
+Supports Minecraft 26.2 on Fabric and NeoForge. No Fabric API or Architectury API runtime dependency is required.
 
-[^locale]: Due to some **bad locale settings** made by some launchers, Stenographer has to fix the language code by the **specified country** you are in.
+## Building
 
-    Below is the list of supporting on different launchers:
+Build both platform jars with:
 
-    | Launcher                  | Support                  |
-    |---------------------------|--------------------------|
-    | Hello Minecraft! Launcher | `✓ Launcher`             |
-    | Prism Launcher            | `× Launcher` - `✓ Fixed` |
-    | ManyMC / PolyMC / MultiMC | `? Unknown` - `✓ Fixed`  |
+```sh
+./gradlew build
+```
+
+Release artifacts are written to `build/libs`.
 
 ## License
 
