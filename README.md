@@ -16,7 +16,7 @@ Stenographer changes the language only when Minecraft is set to `en_us` and the 
 
 Some launchers report English with a non-English country. For the country codes supported by Java's predefined locales, Stenographer repairs that mismatch deterministically.
 
-Supports Minecraft 26.2 on Fabric and NeoForge. No Fabric API or Architectury API runtime dependency is required.
+Supports Minecraft 26.1 through 26.1.2 on Fabric and NeoForge. No Fabric API or Architectury API runtime dependency is required.
 
 ## Building
 
