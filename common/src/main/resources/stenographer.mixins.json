@@ -3,9 +3,11 @@
   "minVersion": "0.8",
   "package": "band.kessokuteatime.stenographer.mixin",
   "compatibilityLevel": "JAVA_25",
-  "mixins": [
-  ],
   "client": [
+    "LanguageManagerMixin",
     "OptionsMixin"
-  ]
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

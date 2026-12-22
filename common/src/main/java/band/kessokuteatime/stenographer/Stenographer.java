@@ -4,16 +4,28 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Locale;
+import java.util.Set;
 
 public final class Stenographer {
 	public static final String ID = "stenographer";
 	public static final String DEFAULT_LANGUAGE = "en_us";
 	public static final Logger LOGGER = LoggerFactory.getLogger(ID);
+	private static volatile boolean systemLocaleSelectionPending;
 
 	private Stenographer() {
 	}
 
-	public static String resolveLanguageCode(Locale locale) {
+	public static void setSystemLocaleSelectionPending(boolean pending) {
+		systemLocaleSelectionPending = pending;
+	}
+
+	public static boolean consumeSystemLocaleSelection() {
+		boolean pending = systemLocaleSelectionPending;
+		systemLocaleSelectionPending = false;
+		return pending;
+	}
+
+	public static String resolveLanguageCode(Locale locale, Set<String> availableLanguages) {
 		String language = locale.getLanguage().toLowerCase(Locale.ROOT);
 		String country = locale.getCountry().toLowerCase(Locale.ROOT);
 
@@ -36,6 +48,7 @@ public final class Stenographer {
 			};
 		}
 
-		return language + "_" + country;
+		String languageCode = language + "_" + country;
+		return availableLanguages.contains(languageCode) ? languageCode : DEFAULT_LANGUAGE;
 	}
 }

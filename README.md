@@ -2,21 +2,21 @@
 
 # Stenographer
 
-Stenographer selects Minecraft's language from your system locale when the game is still using its default English setting.
+Stenographer selects Minecraft's initial language from your system locale when creating a new game configuration.
 
 ## Why?
 
-For many players, it is just a waste of time to change the game language to their locales every time they launch Minecraft, as modifying the game options file is quite a hassle.
+For many players, changing the language before they can start playing is needless setup. Stenographer handles that initial choice without taking control away afterward.
 
-Stenographer is a lightweight, client-side mod with a single behavior mixin.
+Stenographer is a lightweight, client-side mod with no runtime dependencies.
 
 ## How?
 
-Stenographer changes the language only when Minecraft is set to `en_us` and the normalized system locale differs. Existing language choices are never overwritten.
+Stenographer checks the available languages only if `options.txt` has no saved language. It preserves explicit choices, including `en_us`, and keeps the English default if no language matches.
 
-Some launchers report English with a non-English country. For the country codes supported by Java's predefined locales, Stenographer repairs that mismatch deterministically.
+Some launchers report English with a non-English country. Stenographer retains deterministic corrections for the affected Chinese, French, German, Italian, Japanese, and Korean regions before checking Minecraft's language list.
 
-Supports Minecraft 26.1 through 26.1.2 on Fabric and NeoForge. No Fabric API or Architectury API runtime dependency is required.
+Supports Minecraft 26.1 through 26.1.2 on Fabric and 26.1.2 on NeoForge. No Fabric API or Architectury API runtime dependency is required.
 
 ## Building
 
