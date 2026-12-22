@@ -45,8 +45,9 @@ subprojects {
 	}
 
 	repositories {
-		maven("https://maven.fabricmc.net/") {
-			content { includeGroupByRegex("net[.]fabricmc(\\..*)?") }
+		exclusiveContent {
+			forRepository { maven("https://maven.fabricmc.net/") }
+			filter { includeModule("net.fabricmc", "fabric-loader") }
 		}
 		mavenCentral()
 	}
